@@ -1,0 +1,40 @@
+# Render Blueprint for CampusCycle (optional: you can also create the two
+# services by hand in the Render dashboard, see the Deployment section of README.md).
+#
+#   backend  -> Web Service (Docker, Python FastAPI)
+#   frontend -> Static Site (Vite/React build)
+
+services:
+  - type: web
+    name: campuscycle-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: EMBEDDING_MODEL
+        value: sentence-transformers/all-MiniLM-L6-v2
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+
+  - type: web
+    name: campuscycle-dashboard
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      # React Router: every path serves index.html
+      - type: rewrite
+        source: /*
+        destination: /index.html
