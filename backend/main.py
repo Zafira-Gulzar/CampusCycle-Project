@@ -43,12 +43,19 @@ cors_origins = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+# Deployed origins. They are listed here so the live dashboard works even when
+# CORS_ORIGINS is not set in the hosting dashboard (an unset env var would
+# otherwise block the browser and the dashboard would show "API offline").
+cors_origins += [
+    "https://campuscycle-dashboard.onrender.com",
+    "https://campuscycle-api-1te3.onrender.com",
+]
 extra_origins = os.getenv("CORS_ORIGINS", "")
 extra_origins = [origin.strip().rstrip("/") for origin in extra_origins.split(",") if origin.strip()]
 if "*" in extra_origins:
     cors_origins = ["*"]
 else:
-    cors_origins += extra_origins
+    cors_origins += [origin for origin in extra_origins if origin not in cors_origins]
 
 app.add_middleware(
     CORSMiddleware,
