@@ -1,0 +1,1 @@
+"""CampusCycle RAG knowledge assistant."""
