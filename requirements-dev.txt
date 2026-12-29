@@ -1,0 +1,8 @@
+# Extra dependencies for notebooks, EDA charts and report figures.
+# The backend image only installs requirements.txt.
+-r requirements.txt
+
+# Notebooks and EDA charts
+jupyter==1.1.1
+matplotlib==3.11.2
+seaborn==0.13.2

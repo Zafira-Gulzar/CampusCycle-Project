@@ -31,6 +31,10 @@ services:
     buildCommand: npm ci && npm run build
     staticPublishPath: dist
     envVars:
+      # The backend URL contains a random Render suffix, so it is set in the
+      # dashboard (Environment tab) instead of here. scripts/write-config.mjs
+      # writes it into public/config.js at build time, so the browser reads it
+      # at runtime and no rebuild is needed when the URL changes.
       - key: VITE_API_URL
         sync: false
     routes:

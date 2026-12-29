@@ -31,6 +31,9 @@ frontend/dist/
 frontend/.vite/
 npm-debug.log*
 
+# Generated at build time (contains the backend URL)
+frontend/public/config.js
+
 # Local caches
 .cache/
 *.log

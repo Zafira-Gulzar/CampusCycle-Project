@@ -3,7 +3,8 @@
 **Project:** CampusCycle — Smart Bicycle Demand Intelligence
 **Course:** Tools and Techniques for Data Science
 **Repository:** https://github.com/Zafira-Gulzar/CampusCycle-Project
-**Live dashboard:** _(added after deployment on Render)_
+**Live dashboard:** https://campuscycle-dashboard.onrender.com
+**Live API:** https://campuscycle-api-1te3.onrender.com (interactive docs at `/docs`)
 
 ---
 
@@ -138,7 +139,18 @@ Screenshots of every page are in `docs/screenshots/` and shown in the README. Ex
 - `render.yaml` — Render Blueprint: `campuscycle-api` (Web Service, Docker, health check `/health`, free plan) and `campuscycle-dashboard` (Static Site, root `frontend`, build `npm ci && npm run build`, publish `dist`, rewrite `/*` → `/index.html`). Secrets (`CORS_ORIGINS`, `VITE_API_URL`, optional `OPENAI_API_KEY`) are set in the Render dashboard, never committed.
 - The deployment steps are documented in the README (Blueprint option and manual option).
 
-**Verification status:** the Docker configuration was syntax-checked (YAML parsing, Render Blueprint schema) and the frontend production build was verified (`vite build` succeeds and bakes `VITE_API_URL`). Docker Desktop was not available on the development machine, so `docker compose up --build` was not executed locally; it must be run once on a machine with Docker installed, and the Render deployment links are added to the README after the first deployment.
+**Live deployment (Render, free plan):**
+
+| Service | URL | Runtime |
+| --- | --- | --- |
+| Dashboard | https://campuscycle-dashboard.onrender.com | Static site (CDN) |
+| API | https://campuscycle-api-1te3.onrender.com | Docker web service (Oregon) |
+| API docs | https://campuscycle-api-1te3.onrender.com/docs | FastAPI / Swagger UI |
+| Health check | https://campuscycle-api-1te3.onrender.com/health | returns `{"status":"healthy","model_loaded":true,"dataset_loaded":true,"records":10886}` |
+
+The backend URL contains a random Render suffix, so the dashboard reads it at runtime: `scripts/write-config.mjs` writes `VITE_API_URL` into `frontend/public/config.js` during the build, and `frontend/src/api/config.js` prefers that value over the build-time variable. The URL can therefore be changed in the Render dashboard without touching the source code.
+
+**Verification status:** the Docker configuration was syntax-checked (YAML parsing, Render Blueprint schema) and the frontend production build was verified (`vite build` succeeds and bakes `VITE_API_URL`). The Docker stack was additionally run locally with `docker compose up --build` (dashboard on port 3000, API on port 8000). The Render deployment is live and was verified end-to-end: `/health` returns `healthy` with the model and dataset loaded (10,886 records), and the dashboard loads the KPIs from the deployed API. The free Render Web Service sleeps after inactivity, so the first request after a pause can take up to about a minute.
 
 ## 11. Limitations and Future Work
 

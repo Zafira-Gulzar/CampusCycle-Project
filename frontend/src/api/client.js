@@ -1,7 +1,9 @@
 // Small wrapper around fetch for the CampusCycle API.
-// The backend URL comes from VITE_API_URL (frontend/.env), default localhost.
+// The backend URL comes from config.js (runtime) or VITE_API_URL (build time).
 
-export const API_URL = (import.meta.env.VITE_API_URL || "http://127.0.0.1:8000").replace(/\/$/, "");
+import { API_URL } from "./config";
+
+export { API_URL };
 
 // Remove empty filter values and build a query string
 export function buildQuery(params = {}) {

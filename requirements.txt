@@ -1,3 +1,6 @@
+# Runtime dependencies for the backend API and the RAG assistant.
+# The notebooks and EDA charts also need: pip install -r requirements-dev.txt
+
 # Core API
 fastapi==0.170.1
 uvicorn==0.58.0
@@ -10,11 +13,6 @@ numpy==2.5.3
 scikit-learn==1.9.1
 joblib==1.6.0
 scipy==1.18.1
-
-# Notebooks and EDA charts
-jupyter==1.1.1
-matplotlib==3.11.2
-seaborn==0.13.2
 
 # RAG stack
 langchain==1.7.1

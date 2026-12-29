@@ -71,7 +71,8 @@ The backend is stateless: every number is computed at request time from `data/cl
 - reports/ — EDA findings, model evaluation, final report, model metrics and charts
 - tests/ — API and assistant tests (pytest)
 - docs/ — API documentation, dashboard screenshots and project notes
-- requirements.txt
+- requirements.txt — runtime dependencies (API, ML, RAG)
+- requirements-dev.txt — extra dependencies for notebooks and EDA charts (includes requirements.txt)
 - README.md
 - .env.example — environment variable template (copy to `.env`)
 
@@ -87,6 +88,8 @@ From the project root directory, run:
     python -m venv .venv
     source .venv/bin/activate
     pip install -r requirements.txt
+    # only for notebooks and EDA charts:
+    pip install -r requirements-dev.txt
 
 Build the FAISS index for the assistant once (this downloads the embedding model):
 
@@ -138,7 +141,7 @@ See [data/data_dictionary.md](data/data_dictionary.md) for descriptions of all d
 ## Environment Setup
 
 - Python 3.12 or compatible version
-- Install dependencies using requirements.txt
+- Install dependencies using requirements.txt (add requirements-dev.txt for notebooks and EDA charts)
 
 ### Linux / WSL
 
@@ -339,15 +342,16 @@ CampusCycle is deployed as two Render services: the FastAPI backend as a **Web S
 ### Option A — Blueprint (recommended)
 
 1. Push the repository to GitHub.
-2. In the Render dashboard choose **New → Blueprint** and select the `CampusCycle` repository.
+2. In the Render dashboard choose **New → Blueprint** and select the `CampusCycle-Project` repository.
 3. Render reads `render.yaml` and creates:
    - `campuscycle-api` — Web Service, runtime Docker, Dockerfile `./backend/Dockerfile`, context `.`, health check `/health`, plan free.
    - `campuscycle-dashboard` — Static Site, root directory `frontend`, build `npm ci && npm run build`, publish `dist`, rewrite `/*` → `/index.html`.
-4. Fill in the two secret values marked `sync: false`:
+4. The Blueprint asks for the two values marked `sync: false`. Leave them empty for now if you do not know the final URLs yet:
    - `CORS_ORIGINS` (backend) — the dashboard URL, e.g. `https://campuscycle-dashboard.onrender.com`.
    - `VITE_API_URL` (frontend) — the backend URL, e.g. `https://campuscycle-api.onrender.com`.
    - `OPENAI_API_KEY` (backend) is optional; leave it empty to use the grounded extractive answers.
-5. Apply the Blueprint. If a service was created before its URL was known, set the environment variable in the service's **Environment** tab and trigger a redeploy (for the Static Site the build must run again because `VITE_API_URL` is baked in at build time).
+5. Click **Apply**. Render creates both services and starts the first deploy.
+6. After the deploy, check the real URLs in each service page. If a URL differs from the one above, open the service's **Environment** tab, set the correct value and redeploy. The Static Site must be rebuilt after changing `VITE_API_URL` because it is baked into the JavaScript at build time.
 
 ### Option B — Manual setup in the Render dashboard
 
@@ -383,8 +387,8 @@ CampusCycle is deployed as two Render services: the FastAPI backend as a **Web S
 ## Project Links
 
 - **GitHub repository:** https://github.com/Zafira-Gulzar/CampusCycle-Project
-- **Live dashboard (Render):** _(added after deployment)_
-- **Live API docs (Render):** _(added after deployment)_
+- **Live dashboard (Render):** https://campuscycle-dashboard.onrender.com
+- **Live API docs (Render):** https://campuscycle-api-1te3.onrender.com/docs
 - **LinkedIn post:** _(added after publishing)_
 
 ## Final Report

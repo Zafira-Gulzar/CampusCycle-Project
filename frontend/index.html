@@ -7,6 +7,12 @@
   </head>
   <body>
     <div id="root"></div>
+    <!--
+      Runtime configuration. This file is NOT bundled by Vite, so it can be
+      edited directly on the server (no rebuild needed). On Render it is
+      generated at deploy time by the build step below.
+    -->
+    <script src="/config.js"></script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
