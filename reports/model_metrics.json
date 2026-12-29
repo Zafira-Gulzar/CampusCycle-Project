@@ -1,0 +1,13 @@
+{
+  "mae": 98.38,
+  "rmse": 131.27,
+  "r2": 0.6361,
+  "baseline_mean_mae": 176.58,
+  "baseline_mean_rmse": 233.93,
+  "baseline_hour_mae": 110.29,
+  "baseline_hour_rmse": 163.29,
+  "train_rows": 8708,
+  "validation_rows": 2178,
+  "validation_start": "2012-08-05 05:00:00",
+  "validation_end": "2012-12-19 23:00:00"
+}
