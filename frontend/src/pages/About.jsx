@@ -166,7 +166,7 @@ export default function About() {
       <section className="card prose">
         <h3>Project pages</h3>
         <div className="links-grid">
-          <a href="https://github.com/Zafira-Gulzar/CampusCycle" target="_blank" rel="noreferrer">GitHub repository</a>
+          <a href="https://github.com/Zafira-Gulzar/CampusCycle-Project" target="_blank" rel="noreferrer">GitHub repository</a>
           <a href="https://www.kaggle.com/competitions/bike-sharing-demand/data" target="_blank" rel="noreferrer">Kaggle dataset</a>
           <a href="https://capitalbikeshare.com/" target="_blank" rel="noreferrer">Capital Bikeshare</a>
         </div>

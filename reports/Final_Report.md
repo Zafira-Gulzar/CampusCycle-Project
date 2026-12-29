@@ -2,7 +2,7 @@
 
 **Project:** CampusCycle — Smart Bicycle Demand Intelligence
 **Course:** Tools and Techniques for Data Science
-**Repository:** https://github.com/Zafira-Gulzar/CampusCycle
+**Repository:** https://github.com/Zafira-Gulzar/CampusCycle-Project
 **Live dashboard:** _(added after deployment on Render)_
 
 ---

@@ -382,7 +382,7 @@ CampusCycle is deployed as two Render services: the FastAPI backend as a **Web S
 
 ## Project Links
 
-- **GitHub repository:** https://github.com/Zafira-Gulzar/CampusCycle
+- **GitHub repository:** https://github.com/Zafira-Gulzar/CampusCycle-Project
 - **Live dashboard (Render):** _(added after deployment)_
 - **Live API docs (Render):** _(added after deployment)_
 - **LinkedIn post:** _(added after publishing)_
